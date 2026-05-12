@@ -15,6 +15,33 @@ namespace Pim.Data
         public DbSet<Pedido> Pedido { get; set; }
         public DbSet<ItemPedido> ItemPedido { get; set; }
         public DbSet<Colaborador> Colaborador { get; set; }
+        public DbSet<Carrinho> Carrinho { get; set; }
+        public DbSet<ItemCarrinho> ItemCarrinho { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Carrinho>()
+                .HasMany(c => c.Itens)
+                .WithOne(i => i.Carrinho)
+                .HasForeignKey(i => i.IdCarrinho)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Pedido>()
+                .HasMany(p => p.Itens)
+                .WithOne(i => i.Pedido)
+                .HasForeignKey(i => i.IdPedido)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ItemCarrinho>()
+                .HasOne(i => i.Produto)
+                .WithMany()
+                .HasForeignKey(i => i.CodProd);
+
+            modelBuilder.Entity<ItemPedido>()
+                .HasOne(i => i.Produto)
+                .WithMany()
+                .HasForeignKey(i => i.CodProd);
+        }
     }
         
 }

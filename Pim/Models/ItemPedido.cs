@@ -27,9 +27,13 @@ namespace Pim.Models
         [Column("subtotal")]
         public decimal Subtotal { get; set; }
 
-        // Adicione isso se quiser que o EF entenda o relacionamento, 
-        // mas sem criar colunas extras:
+        [Column("observacoes")]
+        public string? Observacoes { get; set; }
+
         [ForeignKey("IdPedido")]
         public virtual Pedido? Pedido { get; set; }
+
+        [ForeignKey("CodProd")]
+        public virtual Produto? Produto { get; set; }
     }
 }

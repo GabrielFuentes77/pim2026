@@ -20,6 +20,9 @@ namespace Pim.Models
         [Column("descricao")]
         public string? Descricao { get; set; } 
 
+        [Column("categoria")]
+        public string? Categoria { get; set; }
+
         [Column("status_disponibilidade")]
         public string? Status { get; set; }
 
